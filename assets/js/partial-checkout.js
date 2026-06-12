@@ -110,6 +110,11 @@ jQuery(function($) {
             updateCounter();
         });
 
+        $(document).on('click', '.wpc-delete-selected', function(e) {
+            e.preventDefault();
+            deleteSelected();
+        });
+
         $(document).on('click', '.wpc-checkout-selected', function(e) {
             e.preventDefault();
             checkoutSelected();
@@ -124,9 +129,11 @@ jQuery(function($) {
 
         if (checked === 0) {
             $('.wpc-checkout-selected').prop('disabled', true).css('opacity', '0.6');
+            $('.wpc-delete-selected').hide();
             $('.wpc-total strong').html('0 ₽');
         } else {
             $('.wpc-checkout-selected').prop('disabled', false).css('opacity', '1');
+            $('.wpc-delete-selected').show();
             updateTotals();
         }
     }
@@ -161,6 +168,46 @@ jQuery(function($) {
             keys.push($(this).data('cart-key'));
         });
         return keys;
+    }
+
+    function deleteSelected() {
+        var selectedKeys = getSelectedKeys();
+
+        if (selectedKeys.length === 0) {
+            alert('Пожалуйста, выберите товары для удаления');
+            return;
+        }
+
+        if (!confirm('Вы уверены, что хотите удалить выбранные товары?')) {
+            return;
+        }
+
+        var $btn = $('.wpc-delete-selected');
+        var originalText = $btn.text();
+        $btn.prop('disabled', true).text('Удаление...');
+
+        $.ajax({
+            url: wpc_vars.ajax_url,
+            type: 'POST',
+            data: {
+                action: 'wpc_delete_selected',
+                nonce: wpc_vars.nonce,
+                selected_keys: selectedKeys,
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Перезагружаем страницу корзины
+                    location.reload();
+                } else {
+                    alert(response.data.message || 'Произошла ошибка при удалении товаров');
+                    $btn.prop('disabled', false).text(originalText);
+                }
+            },
+            error: function() {
+                alert('Ошибка при удалении товаров.');
+                $btn.prop('disabled', false).text(originalText);
+            }
+        });
     }
 
     function checkoutSelected() {
