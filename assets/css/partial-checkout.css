@@ -1,0 +1,216 @@
+.wpc-checkout-section {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Контейнер - вертикальная ориентация для сайдбара */
+.wpc-checkout-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Левая часть - контролы */
+.wpc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.wpc-controls button {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: normal;
+    text-align: center;
+    width: 100%;
+}
+
+.wpc-controls .wpc-counter {
+    font-size: 13px;
+    color: #333;
+    text-align: center;
+    padding: 8px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.wpc-controls strong {
+    font-weight: 600;
+    color: #0073aa;
+}
+
+/* Правая часть - сумма и кнопка */
+.wpc-checkout-right {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.wpc-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    background: white;
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.wpc-total-label {
+    color: #666;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.wpc-total {
+    font-size: 16px;
+    color: #0073aa;
+    font-weight: 600;
+}
+
+.wpc-checkout-selected {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #000000 !important;
+    color: white !important;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: normal;
+    text-align: center;
+}
+
+.wpc-checkout-selected:hover:not(:disabled) {
+    background-color: #333333 !important;
+    transform: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.wpc-checkout-selected:disabled {
+    background-color: #cccccc !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.wpc-item-checkbox {
+    margin-right: 10px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Для большых экранов - горизонтальная верстка */
+@media (min-width: 1200px) {
+    /* Проверяем, находится ли блок вне сайдбара */
+    .woocommerce-cart-form .wpc-checkout-section .wpc-checkout-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .woocommerce-cart-form .wpc-checkout-section .wpc-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        flex: 1;
+        align-items: center;
+    }
+
+    .woocommerce-cart-form .wpc-checkout-section .wpc-controls button {
+        width: auto;
+        flex: 0 1 auto;
+    }
+
+    .woocommerce-cart-form .wpc-checkout-section .wpc-checkout-right {
+        flex-direction: row;
+        align-items: flex-end;
+        min-width: 250px;
+    }
+
+    .woocommerce-cart-form .wpc-checkout-section .wpc-checkout-selected {
+        flex: 1;
+        min-width: 200px;
+    }
+}
+
+/* Для сайдбара - всегда вертикальная верстка */
+.widget .wpc-checkout-section .wpc-checkout-container,
+.sidebar .wpc-checkout-section .wpc-checkout-container,
+.woocommerce-page .cart-collaterals .wpc-checkout-section .wpc-checkout-container {
+    flex-direction: column;
+}
+
+.widget .wpc-checkout-section .wpc-controls,
+.sidebar .wpc-checkout-section .wpc-controls,
+.woocommerce-page .cart-collaterals .wpc-checkout-section .wpc-controls {
+    flex-direction: column;
+}
+
+.widget .wpc-checkout-section .wpc-controls button,
+.sidebar .wpc-checkout-section .wpc-controls button,
+.woocommerce-page .cart-collaterals .wpc-checkout-section .wpc-controls button {
+    width: 100%;
+}
+
+.widget .wpc-checkout-section .wpc-checkout-right,
+.sidebar .wpc-checkout-section .wpc-checkout-right,
+.woocommerce-page .cart-collaterals .wpc-checkout-section .wpc-checkout-right {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.widget .wpc-checkout-section .wpc-checkout-selected,
+.sidebar .wpc-checkout-section .wpc-checkout-selected,
+.woocommerce-page .cart-collaterals .wpc-checkout-section .wpc-checkout-selected {
+    width: 100%;
+}
+
+/* Мобильная адаптивность */
+@media (max-width: 768px) {
+    .wpc-checkout-section {
+        padding: 12px;
+        margin-top: 15px;
+    }
+
+    .wpc-checkout-container {
+        flex-direction: column;
+    }
+
+    .wpc-controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .wpc-controls button {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .wpc-controls .wpc-counter {
+        font-size: 12px;
+        padding: 6px 0;
+    }
+
+    .wpc-total-box {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .wpc-checkout-selected {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
