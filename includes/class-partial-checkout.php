@@ -29,6 +29,10 @@ class WPC_Partial_Checkout {
         // Обрабатываем оформление выбранных товаров
         add_action( 'wp_ajax_wpc_checkout_selected', array( $this, 'ajax_checkout_selected' ) );
         add_action( 'wp_ajax_nopriv_wpc_checkout_selected', array( $this, 'ajax_checkout_selected' ) );
+        
+        // Обрабатываем удаление выбранных товаров
+        add_action( 'wp_ajax_wpc_delete_selected', array( $this, 'ajax_delete_selected' ) );
+        add_action( 'wp_ajax_nopriv_wpc_delete_selected', array( $this, 'ajax_delete_selected' ) );
     }
 
     /**
@@ -72,7 +76,7 @@ class WPC_Partial_Checkout {
     }
 
     /**
-     * Добавляем контролы после таблицы ко��зины
+     * Добавляем контролы после таблицы корзины
      */
     public function add_checkout_controls() {
         // Проверяем, нужно ли показывать встроенный блок
@@ -106,6 +110,7 @@ class WPC_Partial_Checkout {
                 <div class="wpc-controls">
                     <button type="button" class="button button-secondary wpc-select-all">✓ Выбрать всё</button>
                     <button type="button" class="button button-secondary wpc-unselect-all">✗ Снять выделение</button>
+                    <button type="button" class="button button-secondary wpc-delete-selected" style="display: none; margin-left: 10px;">🗑️ Удалить выбранные</button>
                     <span class="wpc-counter">Выбрано: <strong>0</strong> товаров</span>
                 </div>
                 
@@ -199,6 +204,34 @@ class WPC_Partial_Checkout {
 
         wp_send_json_success( array(
             'redirect_url' => wc_get_checkout_url(),
+        ) );
+    }
+
+    /**
+     * AJAX: Удалить выбранные товары из корзины
+     */
+    public function ajax_delete_selected() {
+        check_ajax_referer( 'wpc_nonce', 'nonce' );
+
+        $selected_keys = isset( $_POST['selected_keys'] ) ? array_map( 'sanitize_text_field', (array) $_POST['selected_keys'] ) : array();
+
+        error_log( 'WPC: ajax_delete_selected - selected_keys: ' . print_r( $selected_keys, true ) );
+
+        if ( empty( $selected_keys ) ) {
+            wp_send_json_error( array( 'message' => 'Пожалуйста, выберите товары для удаления' ) );
+        }
+
+        // Удаляем выбранные товары
+        foreach ( $selected_keys as $cart_item_key ) {
+            WC()->cart->remove_cart_item( $cart_item_key );
+        }
+
+        WC()->cart->calculate_totals();
+
+        error_log( 'WPC: Товары удалены, обновляем корзину' );
+
+        wp_send_json_success( array(
+            'message' => 'Выбранные товары удалены из корзины',
         ) );
     }
 }
